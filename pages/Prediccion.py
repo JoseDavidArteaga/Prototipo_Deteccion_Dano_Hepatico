@@ -3,11 +3,12 @@ import pandas as pd
 import streamlit as st
 
 from utils import hepatitis_prep as hp
+from utils.icons import icono
 from utils.modelo import fuera_de_rango, predecir, preparar_entrada
-from utils.ui import cargar_desarrollo, cargar_modelo, etiqueta_umbral, load_css, panel, umbral_actual
+from utils.ui import encabezado, cargar_desarrollo, cargar_modelo, etiqueta_umbral, load_css, panel, umbral_actual
 
 load_css()
-st.title("🎯 Predicción individual")
+encabezado("stethoscope", "Predicción individual")
 panel("Análisis puntual", "Evalúe a una persona",
       "Ingrese la edad, el sexo y los análisis disponibles. Puede dejar vacío un análisis que no tenga: "
       "el modelo lo completa a partir de personas con un perfil parecido (imputación KNN).")
@@ -57,13 +58,13 @@ if enviar:
     p = r["P(enfermo)"]
 
     if r["Alerta"] == "Pedir prueba":
-        clase, titulo = ("alta", "🔴 Alerta: se recomienda la prueba confirmatoria") if p >= 0.5 else \
-                        ("mod", "🟡 Alerta: se recomienda la prueba confirmatoria")
+        clase, ico = ("alta", "alert-triangle") if p >= 0.5 else ("mod", "alert-circle")
+        titulo = "Alerta: se recomienda la prueba confirmatoria"
     else:
-        clase, titulo = "baja", "🟢 Sin alerta: no se recomienda la prueba por ahora"
-    st.markdown(f'<div class="result-alert {clase}"><strong>{titulo}</strong><br>'
+        clase, ico, titulo = "baja", "check-circle", "Sin alerta: no se recomienda la prueba por ahora"
+    st.markdown(f'<div class="result-alert {clase}">{icono(ico, 22)}<div><strong>{titulo}</strong><br>'
                 f'Probabilidad de enfermedad hepática: <strong>{p*100:.1f} %</strong> '
-                f'(umbral {etiqueta_umbral(u)}).</div>', unsafe_allow_html=True)
+                f'(umbral {etiqueta_umbral(u)}).</div></div>', unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns(3)
     c1.metric("P(enfermo)", f"{p*100:.1f} %")

@@ -4,11 +4,11 @@ import streamlit as st
 
 from config import UMBRAL_FASE4, UMBRAL_RECOMENDADO
 from utils import hepatitis_prep as hp
-from utils.ui import (cargar_curva, cargar_desarrollo, cargar_importancia, cargar_metricas, cargar_test,
+from utils.ui import (encabezado, cargar_curva, cargar_desarrollo, cargar_importancia, cargar_metricas, cargar_test,
                       etiqueta_umbral, load_css, panel, stats_html, umbral_actual)
 
 load_css()
-st.title("📊 Dashboard del modelo")
+encabezado("dashboard", "Dashboard del modelo")
 
 met, curva, imp = cargar_metricas(), cargar_curva(), cargar_importancia()
 u = umbral_actual()

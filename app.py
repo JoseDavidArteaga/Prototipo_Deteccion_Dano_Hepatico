@@ -1,22 +1,24 @@
 import streamlit as st
 
+from utils.icons import icono
+
 from config import APP_TITLE, UMBRAL_FASE4, UMBRAL_RECOMENDADO
 
-st.set_page_config(page_title=APP_TITLE, page_icon="🩺", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title=APP_TITLE, page_icon=":material/monitor_heart:", layout="wide", initial_sidebar_state="expanded")
 
 paginas = [
-    st.Page("pages/Inicio.py", title="Inicio", icon="🏠", default=True),
-    st.Page("pages/Dashboard.py", title="Dashboard", icon="📊"),
-    st.Page("pages/Prediccion.py", title="Predicción individual", icon="🎯"),
-    st.Page("pages/Prediccion_Masiva.py", title="Predicción masiva", icon="📁"),
-    st.Page("pages/Monitoreo.py", title="Monitoreo", icon="📈"),
-    st.Page("pages/Acerca.py", title="Acerca", icon="ℹ️"),
+    st.Page("pages/Inicio.py", title="Inicio", icon=":material/home:", default=True),
+    st.Page("pages/Dashboard.py", title="Dashboard", icon=":material/dashboard:"),
+    st.Page("pages/Prediccion.py", title="Predicción individual", icon=":material/stethoscope:"),
+    st.Page("pages/Prediccion_Masiva.py", title="Predicción masiva", icon=":material/upload_file:"),
+    st.Page("pages/Monitoreo.py", title="Monitoreo", icon=":material/monitoring:"),
+    st.Page("pages/Acerca.py", title="Acerca", icon=":material/info:"),
 ]
 pg = st.navigation(paginas)
 
 # Barra lateral común: el umbral de alerta se comparte entre todas las páginas
 with st.sidebar:
-    st.markdown("### 🩺 Daño hepático")
+    st.markdown(f'<div class="brand">{icono("heart-pulse", 26)}<span>Daño hepático</span></div>', unsafe_allow_html=True)
     st.caption("Prototipo CRISP-DM · Fase 6")
     opciones = {f"{UMBRAL_RECOMENDADO:.2f} · recomendado (Fase 5)": UMBRAL_RECOMENDADO,
                 f"{UMBRAL_FASE4:.3f} · elegido en la Fase 4": UMBRAL_FASE4}

@@ -1,6 +1,7 @@
 import streamlit as st
 
 from config import UMBRAL_FASE4, UMBRAL_RECOMENDADO
+from utils.icons import icono
 from utils.ui import cargar_metricas, etiqueta_umbral, load_css, stats_html, umbral_actual
 
 load_css()
@@ -38,12 +39,12 @@ st.caption(f"Umbral {etiqueta_umbral(u)}. Detección y falsas alarmas: test (94 
            "Reducción de pruebas: desarrollo fuera de fold, con la prevalencia del estudio (Fase 5).")
 
 st.markdown(
-    """
+    f"""
     <div class="card-grid">
-        <div class="card"><h4>📊 Dashboard</h4><p>Desempeño del modelo, comparación con la práctica actual, curva del umbral e importancia de las variables.</p></div>
-        <div class="card"><h4>🎯 Predicción individual</h4><p>Ingrese los análisis de una persona y obtenga su probabilidad de enfermedad y la recomendación de alerta.</p></div>
-        <div class="card"><h4>📁 Predicción masiva</h4><p>Suba un CSV con muchos registros y descargue las probabilidades y alertas de cada uno.</p></div>
-        <div class="card"><h4>📈 Monitoreo</h4><p>Compare un lote nuevo con los datos de entrenamiento para detectar cambios (deriva) antes de confiar en el modelo.</p></div>
+        <div class="card"><h4>{icono("dashboard")} Dashboard</h4><p>Desempeño del modelo, comparación con la práctica actual, curva del umbral e importancia de las variables.</p></div>
+        <div class="card"><h4>{icono("stethoscope")} Predicción individual</h4><p>Ingrese los análisis de una persona y obtenga su probabilidad de enfermedad y la recomendación de alerta.</p></div>
+        <div class="card"><h4>{icono("upload")} Predicción masiva</h4><p>Suba un CSV con muchos registros y descargue las probabilidades y alertas de cada uno.</p></div>
+        <div class="card"><h4>{icono("activity")} Monitoreo</h4><p>Compare un lote nuevo con los datos de entrenamiento para detectar cambios (deriva) antes de confiar en el modelo.</p></div>
     </div>
     """,
     unsafe_allow_html=True,

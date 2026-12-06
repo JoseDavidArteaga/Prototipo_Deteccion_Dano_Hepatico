@@ -7,6 +7,7 @@ import streamlit as st
 from config import (BASE_DIR, CURVA_UMBRAL, DEV_CSV, IMPORTANCIA, METRICAS, TEST_CSV,
                     UMBRAL_FASE4, UMBRAL_RECOMENDADO)
 from utils import hepatitis_prep as hp
+from utils.icons import icono
 from utils.modelo import construir_modelo
 
 
@@ -46,6 +47,12 @@ def cargar_modelo():
     Entrenar al iniciar evita depender de un .joblib atado a una versión concreta de scikit-learn."""
     dev = cargar_desarrollo()
     return construir_modelo().fit(dev[hp.FEATURES_ENTRADA], dev["target"])
+
+
+def encabezado(nombre_icono, titulo):
+    """Título de página con icono en un recuadro de color."""
+    st.markdown(f'<div class="page-head"><span class="page-ico">{icono(nombre_icono, 26)}</span><h1>{titulo}</h1></div>',
+                unsafe_allow_html=True)
 
 
 def umbral_actual():

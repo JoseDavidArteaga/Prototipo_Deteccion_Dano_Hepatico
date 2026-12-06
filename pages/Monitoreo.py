@@ -5,10 +5,10 @@ import streamlit as st
 from config import EJEMPLO_LOTE
 from utils import hepatitis_prep as hp
 from utils.modelo import p_enfermo, preparar_entrada
-from utils.ui import cargar_desarrollo, cargar_modelo, load_css, panel, stats_html, umbral_actual
+from utils.ui import encabezado, cargar_desarrollo, cargar_modelo, load_css, panel, stats_html, umbral_actual
 
 load_css()
-st.title("📈 Monitoreo del modelo")
+encabezado("activity", "Monitoreo del modelo")
 panel("Mantenimiento", "¿Los datos nuevos se parecen a los de entrenamiento?",
       "Un modelo pierde validez si cambian los pacientes, el laboratorio o las unidades (deriva de datos). "
       "Esta página compara un lote nuevo con los datos de desarrollo mediante el índice PSI y la tasa de alertas.")
@@ -54,7 +54,7 @@ nuevo = hp.ClinicalCleaner().fit(X).transform(X)
 filas = []
 for c in hp.NUM_COLS:
     v = psi(ref[c], nuevo[c])
-    estado = "—" if np.isnan(v) else ("🟢 Estable" if v < 0.10 else "🟡 Moderado" if v < 0.25 else "🔴 Importante")
+    estado = "—" if np.isnan(v) else ("Estable" if v < 0.10 else "Moderado" if v < 0.25 else "Importante")
     filas.append({"Variable": c, "Mediana entrenamiento": round(ref[c].median(), 1), "Mediana lote": round(nuevo[c].median(), 1),
                   "% vacíos lote": round(nuevo[c].isna().mean() * 100, 1), "PSI": None if np.isnan(v) else round(v, 3), "Estado": estado})
 tabla = pd.DataFrame(filas)
@@ -62,14 +62,18 @@ tabla = pd.DataFrame(filas)
 u = umbral_actual()
 tasa_lote = float((p_enfermo(cargar_modelo(), X) >= u).mean())
 tasa_ref = float(((dev["target"].isin(hp.CLASES_ENFERMO)).mean()))
-n_imp = int((tabla["Estado"] == "🔴 Importante").sum())
+n_imp = int((tabla["Estado"] == "Importante").sum())
 st.markdown(stats_html([
     (len(X), "registros en el lote", ""),
     (f"{tasa_lote*100:.1f} %", f"del lote recibe alerta (umbral {u:g})", "amber"),
     (f"{tasa_ref*100:.1f} %", "prevalencia de enfermos en entrenamiento", ""),
     (n_imp, "variables con cambio importante", "red" if n_imp else ""),
 ]), unsafe_allow_html=True)
-st.dataframe(tabla, hide_index=True, use_container_width=True)
+COLOR_ESTADO = {"Estable": "background-color:#ECFDF5;color:#065F46;font-weight:600",
+                "Moderado": "background-color:#FFFBEB;color:#92400E;font-weight:600",
+                "Importante": "background-color:#FEF2F2;color:#991B1B;font-weight:600"}
+st.dataframe(tabla.style.map(lambda e: COLOR_ESTADO.get(e, ""), subset=["Estado"]).format(precision=1).format(precision=3, subset=["PSI"], na_rep="—"),
+             hide_index=True, use_container_width=True)
 st.caption("PSI con 10 tramos (5 si el lote tiene menos de 200 registros). Con lotes pequeños el PSI es ruidoso: "
            "úselo como señal para revisar, no como prueba definitiva.")
 

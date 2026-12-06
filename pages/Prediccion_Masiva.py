@@ -5,20 +5,20 @@ import streamlit as st
 from config import EJEMPLO_LOTE, PLANTILLA_LOTE
 from utils import hepatitis_prep as hp
 from utils.modelo import predecir, preparar_entrada
-from utils.ui import cargar_modelo, etiqueta_umbral, load_css, panel, stats_html, umbral_actual
+from utils.ui import encabezado, cargar_modelo, etiqueta_umbral, load_css, panel, stats_html, umbral_actual
 
 load_css()
-st.title("📁 Predicción masiva")
+encabezado("upload", "Predicción masiva")
 panel("Carga por lote", "Evalúe muchas personas a la vez",
       "Suba un CSV con las columnas <strong>Age, Sex, ALB, ALP, ALT, AST, BIL, CHE, CHOL, CREA, GGT, PROT</strong>. "
       "Puede dejar celdas vacías en los análisis. Si el archivo trae la columna <strong>Category</strong> "
       "(diagnóstico real), la app también mide qué tan bien acertó.")
 
 c1, c2 = st.columns(2)
-c1.download_button("⬇️ Descargar plantilla", PLANTILLA_LOTE.read_bytes(), "plantilla_lote.csv", "text/csv",
-                   use_container_width=True)
-c2.download_button("⬇️ Descargar ejemplo (94 personas del test, con diagnóstico)", EJEMPLO_LOTE.read_bytes(),
-                   "ejemplo_lote.csv", "text/csv", use_container_width=True)
+c1.download_button("Descargar plantilla", PLANTILLA_LOTE.read_bytes(), "plantilla_lote.csv", "text/csv",
+                   use_container_width=True, icon=":material/description:")
+c2.download_button("Descargar ejemplo (94 personas del test, con diagnóstico)", EJEMPLO_LOTE.read_bytes(),
+                   "ejemplo_lote.csv", "text/csv", use_container_width=True, icon=":material/table_view:")
 
 archivo = st.file_uploader("Seleccione un archivo CSV", type="csv")
 usar_ejemplo = st.checkbox("O usar directamente el archivo de ejemplo")
@@ -59,5 +59,5 @@ vista = vista.sort_values("P(enfermo)", ascending=False)
 st.caption(f"Mostrando {len(vista)} de {len(res)} registros, ordenados de mayor a menor riesgo.")
 st.dataframe(vista, height=420, use_container_width=True, hide_index=True,
              column_config={"P(enfermo)": st.column_config.ProgressColumn("P(enfermo)", format="%.3f", min_value=0, max_value=1)})
-st.download_button("⬇️ Descargar resultados", vista.to_csv(index=False).encode("utf-8"),
-                   "predicciones_dano_hepatico.csv", "text/csv")
+st.download_button("Descargar resultados", vista.to_csv(index=False).encode("utf-8"),
+                   "predicciones_dano_hepatico.csv", "text/csv", icon=":material/download:")

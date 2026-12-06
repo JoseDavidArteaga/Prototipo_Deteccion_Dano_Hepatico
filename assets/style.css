@@ -34,3 +34,15 @@
 
 .note { font-size: .85rem; color: var(--muted); }
 section[data-testid="stSidebar"] .note { font-size: .8rem; }
+
+/* Iconos SVG (Lucide) */
+.ico { flex-shrink: 0; vertical-align: -0.2em; }
+.card h4 { display: flex; align-items: center; gap: .5rem; }
+.card h4 .ico { color: var(--teal); }
+.page-head { display: flex; align-items: center; gap: .8rem; margin: 0 0 1rem 0; }
+.page-head h1 { margin: 0; padding: 0; font-size: 2.1rem; color: var(--ink); }
+.page-ico { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: #CCFBF1; color: var(--teal); }
+.result-alert { display: flex; gap: .8rem; align-items: flex-start; }
+.result-alert .ico { margin-top: .15rem; }
+.brand { display: flex; align-items: center; gap: .55rem; font-size: 1.25rem; font-weight: 800; color: var(--teal-dark); margin-bottom: .2rem; }
+.brand .ico { color: var(--teal); }

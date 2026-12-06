@@ -2,10 +2,10 @@ import sklearn
 import streamlit as st
 
 from config import APP_TITLE
-from utils.ui import load_css, panel
+from utils.ui import encabezado, load_css, panel
 
 load_css()
-st.title("ℹ️ Acerca del prototipo")
+encabezado("info", "Acerca del prototipo")
 panel("Contexto", APP_TITLE,
       "Prototipo académico que despliega el modelo construido con la metodología CRISP-DM "
       "(Fases 1 a 5) para apoyar la decisión de a quién ofrecer primero una prueba confirmatoria de daño hepático.")
