@@ -1,0 +1,122 @@
+{
+  "umbral_fase4": 0.257,
+  "umbral_recomendado": 0.14,
+  "umbral_oof_reproducido": 0.2572310227062504,
+  "auc_alerta_test": 1.0,
+  "test": {
+    "0.257": {
+      "deteccion_enfermos": 1.0,
+      "falsas_alarmas": 0.012195121951219513,
+      "pruebas_pedidas": 0.1276595744680851,
+      "enfermos": 11,
+      "donantes": 82,
+      "detectados": 11,
+      "falsas_alarmas_n": 1,
+      "f1_macro": 0.596308094421302,
+      "recall_donante": 0.9390243902439024,
+      "recall_sospechoso": 0.0,
+      "recall_hepatitis": 1.0,
+      "recall_fibrosis": 0.3333333333333333,
+      "recall_cirrosis": 1.0
+    },
+    "0.14": {
+      "deteccion_enfermos": 1.0,
+      "falsas_alarmas": 0.07317073170731707,
+      "pruebas_pedidas": 0.18085106382978725,
+      "enfermos": 11,
+      "donantes": 82,
+      "detectados": 11,
+      "falsas_alarmas_n": 6,
+      "f1_macro": 0.596308094421302,
+      "recall_donante": 0.9390243902439024,
+      "recall_sospechoso": 0.0,
+      "recall_hepatitis": 1.0,
+      "recall_fibrosis": 0.3333333333333333,
+      "recall_cirrosis": 1.0
+    }
+  },
+  "desarrollo_oof": {
+    "0.257": {
+      "deteccion_enfermos": 0.9010416666666666,
+      "falsas_alarmas": 0.022172949002217297
+    },
+    "0.14": {
+      "deteccion_enfermos": 0.9583333333333334,
+      "falsas_alarmas": 0.052475979305247604
+    }
+  },
+  "practica_actual_test": {
+    "deteccion_enfermos": 1.0,
+    "falsas_alarmas": 0.2804878048780488,
+    "pruebas_pedidas": 0.3723404255319149,
+    "enfermos": 11,
+    "donantes": 82,
+    "detectados": 11,
+    "falsas_alarmas_n": 23,
+    "f1_macro": 0.596308094421302,
+    "recall_donante": 0.9390243902439024,
+    "recall_sospechoso": 0.0,
+    "recall_hepatitis": 1.0,
+    "recall_fibrosis": 0.3333333333333333,
+    "recall_cirrosis": 1.0
+  },
+  "practica_actual_desarrollo": {
+    "deteccion_enfermos": 0.890625,
+    "falsas_alarmas": 0.3082039911308204
+  },
+  "matriz_confusion_test": [
+    [
+      77,
+      2,
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4
+    ]
+  ],
+  "tamanos": {
+    "train": 429,
+    "val": 92,
+    "test": 94
+  },
+  "limpieza": {
+    "registros_entrada": 615,
+    "E1_objetivo_ausente_o_no_reconocido": 0,
+    "E2_edad_ausente_o_fuera_de_rango": 0,
+    "E3_mas_de_50pct_analitos_faltantes": 0,
+    "E4_duplicado_exacto_de_predictores_y_objetivo": 0,
+    "correcciones_alb_mayor_que_prot": 1,
+    "analitos_no_positivos": 0,
+    "texto_en_numericas": 0,
+    "sex_no_reconocido": 0,
+    "registros_en_duplicados_parciales": 14,
+    "registros_salida": 615
+  }
+}
